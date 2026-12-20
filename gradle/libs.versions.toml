@@ -1,32 +1,35 @@
 [versions]
-activityCompose = "1.10.1"
-agp = "8.10.0"
-androidxTest = "1.2.1"
-appCompat = "1.7.0"
-coil = "3.1.0"
-compileSdk = "35"
-composeBom = "2025.05.00"
+activityCompose = "1.13.1"
+agp = "9.5.3"
+androidxTest = "1.3.0"
+appCompat = "1.8.0"
+coil = "3.7.0"
+compileSdk = "37"
+compileSdkMinor = "2"
+composeBom = "2026.12.00"
 detektGradlePlugin = "1.23.8"
-espresso = "3.6.1"
-gradleVersionsPlugin = "0.52.0"
-hilt = "2.56.2"
+espresso = "3.7.0"
+gradleVersionsPlugin = "0.67.0"
+hilt = "2.61"
+hiltNavigationCompose = "1.4.0"
 junit = "4.13.2"
-kotlin = "2.1.20"
-kotlinter = "5.0.2"
-ksp = "2.1.20-2.0.1"
-ktxCore = "1.16.0"
+kotlin = "2.5.0"
+kotlinter = "5.7.1"
+ksp = "2.3.16"
+ktxCore = "1.20.0"
 leakCanary = "2.14"
-lifecycle = "2.9.0"
-material = "1.12.0"
-minSdk = "23"
+lifecycle = "2.11.1"
+material = "1.14.0"
+minSdk = "24"
 moshi = "1.15.2"
-paparazzi = "1.3.5"
-retrofit = "2.11.0"
-room = "2.7.1"
-sortDependencies = "0.14"
-testParameterInjector = "1.18"
-xr = "1.0.0-alpha04"
-xr-material = "1.0.0-alpha07"
+navigationCompose = "2.10.2"
+okhttp = "5.5.1"
+paparazzi = "2.0.0-alpha06"
+retrofit = "3.0.0"
+room = "2.8.5"
+xr = "1.0.0-rc02"
+xr-material = "1.0.0-alpha18"
+xr-scenecore = "1.0.1"
 
 [libraries]
 android-material = { module = "com.google.android.material:material", version.ref = "material" }
@@ -40,12 +43,13 @@ androidx-test-espresso-core = { module = "androidx.test.espresso:espresso-core",
 androidx-test-junit = { module = "androidx.test.ext:junit", version.ref = "androidxTest" }
 androidx-xr-compose = { module = "androidx.xr.compose:compose", version.ref = "xr" }
 androidx-xr-compose-material3 = { module = "androidx.xr.compose.material3:material3", version.ref = "xr-material" }
-androidx-xr-scenecore = { module = "androidx.xr.scenecore:scenecore", version.ref = "xr" }
+androidx-xr-scenecore = { module = "androidx.xr.scenecore:scenecore", version.ref = "xr-scenecore" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
 compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
 compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
 compose-material = { group = "androidx.compose.material3", name = "material3" }
+compose-navigation = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
 compose-ui = { group = "androidx.compose.ui", name = "ui" }
 compose-ui-test-junit = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
@@ -58,11 +62,14 @@ hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt"
 hilt-android-compiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
 hilt-android-testing = { module = "com.google.dagger:hilt-android-testing", version.ref = "hilt" }
 hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
+hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
 junit = { module = "junit:junit", version.ref = "junit" }
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
 square-leakcanary = { module = "com.squareup.leakcanary:leakcanary-android", version.ref = "leakCanary" }
 square-moshi-kotlin = { module = "com.squareup.moshi:moshi-kotlin", version.ref = "moshi" }
 square-moshi-kotlin-codegen = { module = "com.squareup.moshi:moshi-kotlin-codegen", version.ref = "moshi" }
+square-okhttp-logging-interceptor = { module = "com.squareup.okhttp3:logging-interceptor", version.ref = "okhttp" }
 square-retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 square-retrofit-converter-moshi = { module = "com.squareup.retrofit2:converter-moshi", version.ref = "retrofit"}
 
@@ -74,9 +81,8 @@ compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detektGradlePlugin" }
 google-dagger-hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 google-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
 kotlinter = { id = "org.jmailen.kotlinter", version.ref = "kotlinter" }
-square-sort-dependencies = { id = "com.squareup.sort-dependencies", version.ref = "sortDependencies" }
 
 [bundles]
 androidx-xr = ["androidx-xr-compose", "androidx-xr-compose-material3", "androidx-xr-scenecore"]

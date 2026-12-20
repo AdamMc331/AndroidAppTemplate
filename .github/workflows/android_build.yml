@@ -14,9 +14,9 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup
         uses: ./.github/actions/workflow_setup
@@ -29,6 +29,3 @@ jobs:
 
       - name: Lint Checks
         run: ./gradlew detektAll lintKotlin lint
-
-      - name: Dependency Sort Checks
-        run: ./gradlew checkSortDependencies

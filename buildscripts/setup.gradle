@@ -15,7 +15,7 @@ def renameConfig = [
         useAndroidXR                : false,
 ]
 
-task deleteSetupCode() {
+tasks.register('deleteSetupCode') {
     def workflowsFolder = "${rootDir}/.github/workflows"
     def buildscriptsFolder = "${rootDir}/buildscripts"
     def templateChangeWorkflowFile = "$workflowsFolder/template_change_test.yml"
@@ -37,7 +37,7 @@ task deleteSetupCode() {
     }
 }
 
-task renameAppPackage(type: Copy) {
+tasks.register('renameAppPackage', Copy) {
     description "Renames the template package in the app module."
     group null
 
@@ -97,7 +97,7 @@ task renameAppPackage(type: Copy) {
     }
 }
 
-task replaceTemplateReferences {
+tasks.register('replaceTemplateReferences') {
     description "Replaces references to template in various files."
     group null
 
@@ -140,7 +140,7 @@ task replaceTemplateReferences {
     }
 }
 
-task keepOrRemoveDependencies {
+tasks.register('keepOrRemoveDependencies') {
     description "Keeps or removes certain dependencies defined in renameConfig."
     group null
 
@@ -151,12 +151,19 @@ task keepOrRemoveDependencies {
                 "${rootDir}/app/build.gradle.kts",
                 "${rootDir}/app/src/main/AndroidManifest.xml",
                 "${rootDir}/app/src/main/java/template/TemplateApp.kt",
+                "${rootDir}/app/src/main/java/template/MainActivity.kt",
         ]
 
         filesWithDependencies.each { fileName ->
             if (renameConfig.useHiltDependencies != true) {
                 removeTextFromFile(fileName, "hilt")
                 removeTextFromFile(fileName, "Hilt")
+                removeTextFromFile(fileName, "AndroidEntryPoint")
+                // This dependency was added for hilt dependency conflicts when
+                // bumping kotlin to 2.4.0, so if we're not using hilt, we don't need
+                // to keep this around.
+                removeTextFromFile(fileName, "kotlin.metadata")
+                removeTextFromFile(fileName, "kotlin-metadata")
             }
 
             if (renameConfig.useRoomDependencies != true) {
@@ -166,6 +173,7 @@ task keepOrRemoveDependencies {
             if (renameConfig.useRetrofitDependencies != true) {
                 removeTextFromFile(fileName, "retrofit")
                 removeTextFromFile(fileName, "moshi")
+                removeTextFromFile(fileName, "okhttp")
             }
 
             if (renameConfig.usePaparazziDependencies != true) {
@@ -188,7 +196,7 @@ project('app').tasks.named {
     mustRunAfter(rootProject.tasks.named("renameTemplate"))
 }
 
-task renameTemplate {
+tasks.register('renameTemplate') {
     description "Runs all of the necessary template setup tasks based on the renameConfig."
     group "Template Setup"
 
@@ -202,10 +210,13 @@ task renameTemplate {
     finalizedBy("app:formatKotlin")
 
     doLast {
-        exec {
+        def execOps = services.get(ExecOperations.class)
+
+        execOps.exec {
+            workingDir rootDir
             // After all setup changes happen, run a `git add` so
             // folks can just immediately commit and push if they wish.
-            commandLine "git", "add", "${rootDir}/."
+            commandLine "git", "add", "." // Using relative path "." as workingDir is set
         }
     }
 }
